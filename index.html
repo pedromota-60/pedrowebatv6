@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Byte Burger — Registro de Pedidos</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <p class="marca">BYTE <span>BURGER</span></p>
+      <h1>Registro de pedidos</h1>
+      <p class="subtitulo">Monte o pedido e acompanhe os pedidos da lanchonete.</p>
+    </div>
+    <div class="icone-burger" aria-hidden="true">🍔</div>
+  </header>
+
+  <main class="layout">
+    <section class="painel formulario-painel">
+      <div class="titulo-painel">
+        <div>
+          <p class="etiqueta">ATENDIMENTO</p>
+          <h2>Novo pedido</h2>
+        </div>
+        <span class="numero-secao">01</span>
+      </div>
+
+      <form id="form-pedido" novalidate>
+        <div class="campo">
+          <label for="nome">Nome do cliente *</label>
+          <input type="text" id="nome" name="nome" placeholder="Ex.: Ana Souza">
+        </div>
+
+        <div class="campo">
+          <label for="telefone">Telefone</label>
+          <input type="tel" id="telefone" name="telefone" placeholder="(85) 99999-9999">
+        </div>
+
+        <div class="campo">
+          <label for="lanche">Lanche *</label>
+          <select id="lanche" name="lanche">
+            <option value="">Selecione...</option>
+            <option value="X-Burger" data-preco="20">X-Burger — R$ 20,00</option>
+            <option value="X-Salada" data-preco="23">X-Salada — R$ 23,00</option>
+            <option value="Veggie" data-preco="24">Veggie — R$ 24,00</option>
+            <option value="Chicken Burger" data-preco="22">Chicken Burger — R$ 22,00</option>
+            <option value="Duplo Bacon" data-preco="29">Duplo Bacon — R$ 29,00</option>
+          </select>
+        </div>
+
+        <fieldset class="campo grupo-opcoes">
+          <legend>Tamanho *</legend>
+          <div class="opcoes">
+            <label><input type="radio" name="tamanho" value="P" data-preco="0"> P <small>+ R$ 0</small></label>
+            <label><input type="radio" name="tamanho" value="M" data-preco="3"> M <small>+ R$ 3</small></label>
+            <label><input type="radio" name="tamanho" value="G" data-preco="6"> G <small>+ R$ 6</small></label>
+          </div>
+        </fieldset>
+
+        <div class="campo">
+          <label for="quantidade">Quantidade</label>
+          <input type="number" id="quantidade" name="quantidade" min="1" max="10" value="1">
+          <small class="ajuda">Escolha de 1 a 10 unidades.</small>
+        </div>
+
+        <fieldset class="campo grupo-opcoes">
+          <legend>Adicionais</legend>
+          <div class="grade-adicionais">
+            <label><input type="checkbox" name="adicional" value="Bacon" data-preco="4"> Bacon <small>+ R$ 4</small></label>
+            <label><input type="checkbox" name="adicional" value="Queijo extra" data-preco="3"> Queijo extra <small>+ R$ 3</small></label>
+            <label><input type="checkbox" name="adicional" value="Ovo" data-preco="2"> Ovo <small>+ R$ 2</small></label>
+            <label><input type="checkbox" name="adicional" value="Cheddar" data-preco="3"> Cheddar <small>+ R$ 3</small></label>
+            <label><input type="checkbox" name="adicional" value="Cebola caramelizada" data-preco="2"> Cebola caramelizada <small>+ R$ 2</small></label>
+          </div>
+        </fieldset>
+
+        <div class="campo">
+          <label for="pimenta">Nível de pimenta: <strong id="valor-pimenta">0</strong>/5</label>
+          <input type="range" id="pimenta" name="pimenta" min="0" max="5" value="0">
+        </div>
+
+        <fieldset class="campo grupo-opcoes">
+          <legend>Entrega *</legend>
+          <div class="opcoes entrega-opcoes">
+            <label><input type="radio" name="entrega" value="Retirada no balcão"> Retirada no balcão</label>
+            <label><input type="radio" name="entrega" value="Delivery"> Delivery</label>
+          </div>
+        </fieldset>
+
+        <div class="campo">
+          <label for="horario">Horário *</label>
+          <input type="time" id="horario" name="horario">
+        </div>
+
+        <div class="campo">
+          <label for="observacoes">Observações</label>
+          <textarea id="observacoes" name="observacoes" rows="3" placeholder="Ex.: sem cebola, pouco molho..."></textarea>
+        </div>
+
+        <div id="mensagens" class="mensagens" role="alert" aria-live="polite"></div>
+
+        <div class="acoes-formulario">
+          <button type="submit" id="btn-adicionar" class="botao botao-principal">＋ Adicionar pedido</button>
+          <button type="button" id="btn-limpar" class="botao botao-secundario">Limpar</button>
+        </div>
+        <p class="nota-campos">* Campos obrigatórios</p>
+      </form>
+    </section>
+
+    <section class="painel pedidos-painel">
+      <div class="titulo-painel">
+        <div>
+          <p class="etiqueta">ACOMPANHAMENTO</p>
+          <h2>Pedidos</h2>
+        </div>
+        <span class="numero-secao">02</span>
+      </div>
+
+      <p id="contador" class="contador">Nenhum pedido registrado</p>
+      <div id="lista-pedidos" class="lista-pedidos">
+        <div class="estado-vazio">
+          <span aria-hidden="true">🧾</span>
+          <p>Os pedidos adicionados aparecerão aqui.</p>
+        </div>
+      </div>
+
+      <div class="resumo-total">
+        <span>Total geral</span>
+        <strong id="total-geral">R$ 0,00</strong>
+      </div>
+    </section>
+  </main>
+
+  <footer>Byte Burger • Sistema demonstrativo de registro de pedidos</footer>
+</body>
+</html>
